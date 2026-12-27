@@ -70,6 +70,9 @@
           <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="清除搜尋文字">
             ✕ 清除
           </button>
+          <button id="doneSearchBtn" type="button" class="done-search-btn hidden" aria-label="完成並收起鍵盤">
+            完成
+          </button>
         </div>
         <div id="autocompleteList" class="autocomplete-list hidden" role="listbox" aria-label="搜尋建議"></div>
       </section>
@@ -248,8 +251,14 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="inputNote">備註（選填）</label>
-          <input id="inputNote" type="text" class="field-input" placeholder="例如：合唱、降Key">
+          <label class="field-label" for="inputNote">備註（選填，可直接點下方標籤）</label>
+          <input id="inputNote" type="text" class="field-input" placeholder="例如：練習中、合唱、降Key">
+          <div id="quickNoteTags" class="quick-note-tags" aria-label="快速備註標籤">
+            <button type="button" class="note-tag-btn" data-tag="練習中">練習中</button>
+            <button type="button" class="note-tag-btn" data-tag="合唱">合唱</button>
+            <button type="button" class="note-tag-btn" data-tag="降Key">降Key</button>
+            <button type="button" class="note-tag-btn" data-tag="升Key">升Key</button>
+          </div>
         </div>
 
         <div class="form-footer-actions">

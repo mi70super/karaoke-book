@@ -1,4 +1,4 @@
-const CACHE_NAME = 'karaoke-book-v6';
+const CACHE_NAME = 'karaoke-book-v7';
 const ASSETS = [
   './',
   './index.html',

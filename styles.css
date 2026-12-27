@@ -220,7 +220,7 @@ textarea {
   transform: scale(0.96);
 }
 
-/* 精簡固定操作區（僅搜尋列 + 4 顆分類鈕） */
+/* 精簡固定操作區（僅搜尋列 + 分類鈕） */
 .sticky-controls {
   position: sticky;
   top: 0;
@@ -229,6 +229,61 @@ textarea {
   backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--border);
   padding: 8px 14px 10px;
+}
+
+/* 搜尋輸入中自動收合上方區域與分類鈕，避免手機鍵盤擋住視線 */
+body.searching-mode .top-banner,
+body.searching-mode .category-tabs,
+body.searching-mode .line-banner {
+  display: none !important;
+}
+
+body.searching-mode .sticky-controls {
+  padding-top: calc(8px + env(safe-area-inset-top));
+  padding-bottom: 8px;
+}
+
+body.searching-mode .search-section {
+  margin-bottom: 0;
+}
+
+.done-search-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: none;
+  background: var(--text);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.quick-note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.note-tag-btn {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.note-tag-btn.active {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #92400E;
 }
 
 /* 超大搜尋框 + 自動補全建議 */

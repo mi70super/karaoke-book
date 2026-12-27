@@ -34,6 +34,7 @@
     brandTabs: document.getElementById('brandTabs'),
     searchInput: document.getElementById('searchInput'),
     clearSearchBtn: document.getElementById('clearSearchBtn'),
+    doneSearchBtn: document.getElementById('doneSearchBtn'),
     autocompleteList: document.getElementById('autocompleteList'),
     categoryTabs: document.getElementById('categoryTabs'),
     resultCount: document.getElementById('resultCount'),
@@ -88,6 +89,7 @@
     inputCategory: document.getElementById('inputCategory'),
     inputFavorite: document.getElementById('inputFavorite'),
     inputNote: document.getElementById('inputNote'),
+    quickNoteTags: document.getElementById('quickNoteTags'),
     deleteSongWrap: document.getElementById('deleteSongWrap'),
     deleteSongBtn: document.getElementById('deleteSongBtn'),
 
@@ -501,7 +503,7 @@
         state.query = song.title;
         el.searchInput.value = song.title;
         el.clearSearchBtn.classList.remove('hidden');
-        hideAutocomplete();
+        exitSearchMode();
         el.searchInput.blur();
         renderSongList();
         openNumberModal(song.id);
@@ -513,9 +515,9 @@
     if (allMatches.length > matches.length) {
       const hint = document.createElement('div');
       hint.className = 'ac-more-hint';
-      hint.textContent = `共找到 ${allMatches.length} 首，往下滑可看完整歌單`;
+      hint.textContent = `共找到 ${allMatches.length} 首，點此收起鍵盤看完整歌單`;
       hint.addEventListener('click', () => {
-        hideAutocomplete();
+        exitSearchMode();
         el.searchInput.blur();
       });
       el.autocompleteList.appendChild(hint);
@@ -627,6 +629,27 @@
     state.confirmCallback = null;
   }
 
+  function syncQuickNoteTags() {
+    if (!el.quickNoteTags) return;
+    const val = el.inputNote.value || '';
+    el.quickNoteTags.querySelectorAll('.note-tag-btn').forEach((btn) => {
+      const tag = btn.getAttribute('data-tag') || '';
+      btn.classList.toggle('active', Boolean(tag && val.includes(tag)));
+    });
+  }
+
+  function toggleQuickNoteTag(tag) {
+    const parts = (el.inputNote.value || '')
+      .split(/[・、,，\s]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const idx = parts.indexOf(tag);
+    if (idx !== -1) parts.splice(idx, 1);
+    else parts.push(tag);
+    el.inputNote.value = parts.join('・');
+    syncQuickNoteTags();
+  }
+
   // 新增 / 編輯歌曲視窗
   function openSongForm(songId, focusBrandId) {
     el.manageModal.classList.add('hidden');
@@ -657,6 +680,7 @@
       el.deleteSongWrap.classList.add('hidden');
     }
 
+    syncQuickNoteTags();
     el.songFormModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     pushModalHistory('form');
@@ -1059,6 +1083,28 @@
     }, 2600);
   }
 
+  function updateAutocompleteMaxHeight() {
+    if (el.autocompleteList.classList.contains('hidden')) return;
+    const vv = window.visualViewport;
+    const viewH = vv ? vv.height : window.innerHeight;
+    const rect = el.searchInput.getBoundingClientRect();
+    const avail = Math.max(150, Math.floor(viewH - rect.bottom - 18));
+    el.autocompleteList.style.maxHeight = Math.min(380, avail) + 'px';
+  }
+
+  function enterSearchMode() {
+    document.body.classList.add('searching-mode');
+    el.doneSearchBtn.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setTimeout(updateAutocompleteMaxHeight, 80);
+  }
+
+  function exitSearchMode() {
+    document.body.classList.remove('searching-mode');
+    el.doneSearchBtn.classList.add('hidden');
+    hideAutocomplete();
+  }
+
   function bindEvents() {
     el.quickAddBtn.addEventListener('click', () => openSongForm(null));
 
@@ -1074,29 +1120,44 @@
       el.clearSearchBtn.classList.toggle('hidden', !state.query);
       renderSongList();
       renderAutocomplete();
+      updateAutocompleteMaxHeight();
     });
 
     el.searchInput.addEventListener('focus', () => {
-      if (state.query.trim()) renderAutocomplete();
+      enterSearchMode();
+      if (state.query.trim()) {
+        renderAutocomplete();
+        updateAutocompleteMaxHeight();
+      }
     });
 
     el.searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') hideAutocomplete();
-      if (e.key === 'Enter') {
-        hideAutocomplete();
+      if (e.key === 'Escape' || e.key === 'Enter') {
+        exitSearchMode();
         el.searchInput.blur();
       }
     });
 
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.search-section')) hideAutocomplete();
+    el.doneSearchBtn.addEventListener('click', () => {
+      exitSearchMode();
+      el.searchInput.blur();
     });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-section')) {
+        exitSearchMode();
+      }
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', updateAutocompleteMaxHeight);
+    }
 
     el.clearSearchBtn.addEventListener('click', () => {
       state.query = '';
       el.searchInput.value = '';
       el.clearSearchBtn.classList.add('hidden');
-      hideAutocomplete();
+      exitSearchMode();
       el.searchInput.blur();
       renderSongList();
     });
@@ -1106,10 +1167,19 @@
       state.category = 'all';
       el.searchInput.value = '';
       el.clearSearchBtn.classList.add('hidden');
-      hideAutocomplete();
+      exitSearchMode();
       renderCategoryTabs();
       renderSongList();
     });
+
+    if (el.quickNoteTags) {
+      el.quickNoteTags.addEventListener('click', (e) => {
+        const btn = e.target.closest('.note-tag-btn');
+        if (!btn) return;
+        toggleQuickNoteTag(btn.getAttribute('data-tag') || '');
+      });
+    }
+    el.inputNote.addEventListener('input', syncQuickNoteTags);
 
     // 超大字視窗事件
     el.closeNumberModalBtn.addEventListener('click', closeNumberModal);
@@ -1275,6 +1345,12 @@
     }
   }
 
+  function requestPersistentStorage() {
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
+    }
+  }
+
   function init() {
     loadState();
     applyBrandColor();
@@ -1286,6 +1362,7 @@
     updateOnlineStatus();
     bindEvents();
     registerServiceWorker();
+    requestPersistentStorage();
   }
 
   init();
