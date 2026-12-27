@@ -376,16 +376,16 @@ textarea {
   text-align: center;
 }
 
-/* 4 顆分類按鈕：固定一排等比分配，在 360px/390px 手機超大字也不裁切 */
+/* 8 顆分類按鈕：固定 4×2 排列，在 360px/390px 手機超大字也一眼看全不裁切 */
 .category-tabs {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
 }
 
 .cat-tab {
-  min-height: 46px;
-  padding: 6px 4px;
+  min-height: 44px;
+  padding: 5px 2px;
   border-radius: 12px;
   border: 2px solid var(--border);
   background: var(--surface);

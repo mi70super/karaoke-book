@@ -318,6 +318,10 @@
         el.emptyTitle.textContent = '還沒加入「我的最愛」';
         el.emptyDesc.textContent = '切回「全部」並在歌名右邊點一下 ☆ 星星，就會收藏在這裡！';
         el.resetFilterBtn.textContent = '去看全部歌曲';
+      } else if (!hasQuery && state.category !== 'all') {
+        el.emptyTitle.textContent = `「${state.category}」目前還沒有歌曲`;
+        el.emptyDesc.textContent = `按上方「＋ 新增」就會自動歸類到「${state.category}」喔！`;
+        el.resetFilterBtn.textContent = '去看全部歌曲';
       } else {
         el.emptyTitle.textContent = '找不到符合的歌曲';
         el.emptyDesc.textContent = '可按「清除」重找，或按上方「＋ 新增」加入這首歌。';
@@ -628,12 +632,14 @@
     el.manageModal.classList.add('hidden');
     const song = songId ? state.songs.find((s) => s.id === songId) : null;
 
+    const validCats = ['台語', '國語', '民歌', '日語', '英語', '外語'];
+
     if (song) {
       el.songFormTitle.textContent = '✏️ 修改歌曲與歌號';
       el.editSongId.value = song.id;
       el.inputTitle.value = song.title || '';
       el.inputSinger.value = song.singer || '';
-      el.inputCategory.value = song.category === '國語' ? '國語' : '台語';
+      el.inputCategory.value = validCats.includes(song.category) ? song.category : '台語';
       el.inputFavorite.checked = !!song.favorite;
       el.inputNote.value = song.note || '';
       BRANDS.forEach((b) => {
@@ -645,7 +651,7 @@
       el.songFormTitle.textContent = '＋ 新增歌曲';
       el.editSongId.value = '';
       el.songForm.reset();
-      el.inputCategory.value = state.category === '國語' ? '國語' : '台語';
+      el.inputCategory.value = validCats.includes(state.category) ? state.category : '台語';
       // 若正在「★ 最愛」分頁按新增，預設勾選最愛以免存完看不到
       el.inputFavorite.checked = state.category === 'fav';
       el.deleteSongWrap.classList.add('hidden');
@@ -845,7 +851,7 @@
 
   // 好讀版 LINE 歌單格式（保證每首歌一定有 | 且所有分類都能無損來回同步）
   function formatSongsForLine(songs) {
-    const knownOrder = ['台語', '國語'];
+    const knownOrder = ['台語', '國語', '民歌', '日語', '英語', '外語'];
     const extraCats = Array.from(
       new Set(songs.map((s) => s.category || '其他').filter((c) => !knownOrder.includes(c)))
     );
@@ -874,6 +880,7 @@
   }
 
   function parseLineText(text) {
+    const knownCats = ['台語', '國語', '民歌', '日語', '英語', '外語'];
     const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
     let currentCategory = '台語';
     const songs = [];
@@ -916,7 +923,7 @@
       let category = currentCategory;
       let singer = '';
       let note = '';
-      if (parts[2] === '台語' || parts[2] === '國語') {
+      if (knownCats.includes(parts[2])) {
         category = parts[2];
         singer = parts[3] || '';
         note = parts[4] || '';

@@ -7,12 +7,16 @@ window.KARAOKE_BRANDS = [
   { id: 'jinsang', name: '金嗓', color: '#1D4ED8' }
 ];
 
-// 分類設定
+// 分類設定（4×2 排列，手機畫面一眼看全不裁切）
 window.KARAOKE_CATEGORIES = [
   { id: 'fav', label: '★ 最愛' },
   { id: 'all', label: '全部' },
   { id: '台語', label: '台語' },
-  { id: '國語', label: '國語' }
+  { id: '國語', label: '國語' },
+  { id: '民歌', label: '民歌' },
+  { id: '日語', label: '日語' },
+  { id: '英語', label: '英語' },
+  { id: '外語', label: '外語' }
 ];
 
 // 匯入之專屬歌單（共 95 首：台語 40 首、國語 55 首，預設為音圓歌號）
