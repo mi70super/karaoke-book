@@ -3,70 +3,195 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>🎬 我的點歌本｜長輩手機使用教學影片</title>
+  <title>🎬 我的點歌本｜長輩手機使用教學</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px 14px 36px;
+      padding: 16px 14px calc(40px + env(safe-area-inset-bottom));
       background: #FAF7F2;
       color: #1C1917;
-      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      text-align: center;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+      line-height: 1.5;
     }
     .wrap {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 14px;
     }
     h1 {
       margin: 4px 0 6px;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 900;
       color: #B91C1C;
     }
-    p {
-      margin: 0 0 14px;
+    .subtitle {
+      margin: 0;
       font-size: 18px;
       color: #57534E;
-      font-weight: 600;
+      font-weight: 700;
     }
     video {
+      display: block;
       width: 100%;
-      max-height: 72dvh;
+      max-height: 70dvh;
       border-radius: 20px;
       background: #1C1917;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
     }
     .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
       margin-top: 16px;
     }
-    .btn {
+    .btn-primary {
       display: block;
       width: 100%;
-      padding: 15px 16px;
+      padding: 16px 18px;
       border-radius: 16px;
-      font-size: 20px;
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-    }
-    .btn-primary {
       background: #B91C1C;
       color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 900;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.28);
+    }
+    .install-section {
+      margin-top: 26px;
+    }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 23px;
+      font-weight: 900;
+      text-align: center;
+      color: #1C1917;
+    }
+    .tip-box {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #78350F;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08);
+    }
+    .card-ios {
+      border: 3px solid #1C1917;
+    }
+    .card-android {
+      border: 3px solid #15803D;
+    }
+    .card-header {
+      padding: 12px 16px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .card-ios .card-header {
+      background: #1C1917;
+    }
+    .card-android .card-header {
+      background: #15803D;
+    }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .card-ios .step-num {
+      background: #1C1917;
+    }
+    .card-android .step-num {
+      background: #15803D;
+    }
+    .footer-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #57534E;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>🎬 我的點歌本｜使用教學</h1>
-    <p>台灣國語旁白・大字字幕（1 分 42 秒）</p>
-    <video controls playsinline preload="metadata" src="./tutorial.mp4"></video>
-    <div class="actions">
-      <a class="btn btn-primary" href="./index.html">🎤 打開我的點歌本</a>
+    <div class="hero">
+      <h1>🎬 我的點歌本｜使用教學</h1>
+      <p class="subtitle">台灣國語旁白・大字字幕（1 分 42 秒）</p>
     </div>
+
+    <video controls playsinline preload="metadata" src="./tutorial.mp4"></video>
+
+    <div class="actions">
+      <a class="btn-primary" href="./index.html">🎤 打開我的點歌本</a>
+    </div>
+
+    <section class="install-section" aria-label="安裝到手機主畫面步驟">
+      <h2 class="section-title">📲 怎麼加到手機桌面（離線必看）</h2>
+
+      <div class="tip-box">
+        💡 <strong>從 LINE 點開的話</strong>：請先點選單「<strong>以預設瀏覽器開啟</strong>」（Safari 或 Chrome），再照下方步驟加到主畫面。
+      </div>
+
+      <div class="card card-ios">
+        <div class="card-header">蘋果手機 iPhone（Safari）</div>
+        <ol class="step-list">
+          <li><span class="step-num">1</span><span>先點上方紅色按鈕「<strong>打開我的點歌本</strong>」</span></li>
+          <li><span class="step-num">2</span><span>點螢幕最下方中間的「<strong>分享 ↑</strong>」按鈕</span></li>
+          <li><span class="step-num">3</span><span>往下滑，點選「<strong>加入主畫面</strong>」</span></li>
+          <li><span class="step-num">4</span><span>點右上角「<strong>新增</strong>」，桌面就出現紅底麥克風圖示！</span></li>
+        </ol>
+      </div>
+
+      <div class="card card-android">
+        <div class="card-header">安卓手機 Android（Chrome）</div>
+        <ol class="step-list">
+          <li><span class="step-num">1</span><span>先點上方紅色按鈕「<strong>打開我的點歌本</strong>」</span></li>
+          <li><span class="step-num">2</span><span>點螢幕右上角「<strong>三個點 ⋮</strong>」選單</span></li>
+          <li><span class="step-num">3</span><span>點選「<strong>加到主畫面</strong>」或「<strong>安裝應用程式</strong>」</span></li>
+          <li><span class="step-num">4</span><span>點「<strong>新增</strong>」，以後點桌面圖示沒網路也能用！</span></li>
+        </ol>
+      </div>
+
+      <div class="actions">
+        <a class="btn-primary" href="./index.html">🎤 馬上打開我的點歌本</a>
+      </div>
+
+      <p class="footer-note">安裝完成後，就算沒有網路或開飛航模式也能照常查歌號喔！</p>
+    </section>
   </div>
 </body>
 </html>
