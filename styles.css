@@ -431,16 +431,16 @@ body.searching-mode .search-section {
   text-align: center;
 }
 
-/* 8 顆分類按鈕：固定 4×2 排列，在 360px/390px 手機超大字也一眼看全不裁切 */
+/* 6 顆分類按鈕：固定 3×2 大方格，更寬更好按且完全不裁切 */
 .category-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 
 .cat-tab {
-  min-height: 44px;
-  padding: 5px 2px;
+  min-height: 46px;
+  padding: 6px 4px;
   border-radius: 12px;
   border: 2px solid var(--border);
   background: var(--surface);

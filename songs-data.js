@@ -1,5 +1,5 @@
-// 歌單資料版本（更新內建歌單時遞增，手機有網路時會自動合併新歌／補齊歌手而不覆蓋長輩的最愛）
-window.SONGS_DATA_VERSION = 3;
+// 歌單資料版本（更新內建歌單時遞增，手機有網路時會自動合併新歌／補齊歌號與歌手而不覆蓋長輩的最愛）
+window.SONGS_DATA_VERSION = 4;
 
 // 內建伴唱機品牌設定（音圓為主、金嗓選配）
 window.KARAOKE_BRANDS = [
@@ -7,16 +7,14 @@ window.KARAOKE_BRANDS = [
   { id: 'jinsang', name: '金嗓', color: '#1D4ED8' }
 ];
 
-// 分類設定（4×2 排列，手機畫面一眼看全不裁切）
+// 分類設定（3×2 大方格，不重疊、好按不裁切）
 window.KARAOKE_CATEGORIES = [
   { id: 'fav', label: '★ 最愛' },
   { id: 'all', label: '全部' },
   { id: '台語', label: '台語' },
   { id: '國語', label: '國語' },
-  { id: '民歌', label: '民歌' },
   { id: '日語', label: '日語' },
-  { id: '英語', label: '英語' },
-  { id: '外語', label: '外語' }
+  { id: '英語', label: '英語' }
 ];
 
 // 匯入之專屬歌單（共 95 首：台語 40 首、國語 55 首，預設為音圓歌號，已補齊原唱歌手）
@@ -112,9 +110,9 @@ window.DEFAULT_SONGS = [
   { id: 'zh-46', title: '可可托海的牧羊人', singer: '王琪', category: '國語', favorite: false, note: '', numbers: { inyuan: '430015', jinsang: '' } },
   { id: 'zh-47', title: '西海情歌', singer: '刀郎', category: '國語', favorite: false, note: '', numbers: { inyuan: '44529', jinsang: '' } },
   { id: 'zh-48', title: '濤聲依舊', singer: '毛寧', category: '國語', favorite: false, note: '', numbers: { inyuan: '44762', jinsang: '' } },
-  { id: 'zh-49', title: '新不了情', singer: '萬芳', category: '國語', favorite: false, note: '', numbers: { inyuan: '', jinsang: '' } },
+  { id: 'zh-49', title: '新不了情', singer: '萬芳', category: '國語', favorite: false, note: '', numbers: { inyuan: '1893', jinsang: '' } },
   { id: 'zh-50', title: '趁早', singer: '張惠妹', category: '國語', favorite: false, note: '', numbers: { inyuan: '', jinsang: '' } },
-  { id: 'zh-51', title: '風中的承諾', singer: '李翊君', category: '國語', favorite: false, note: '', numbers: { inyuan: '', jinsang: '' } },
+  { id: 'zh-51', title: '風中的承諾', singer: '李翊君', category: '國語', favorite: false, note: '', numbers: { inyuan: '93198', jinsang: '' } },
   { id: 'zh-52', title: '秋歌', singer: '甄妮', category: '國語', favorite: false, note: '', numbers: { inyuan: '4610', jinsang: '' } },
   { id: 'zh-53', title: '深秋', singer: '尤雅・甄妮', category: '國語', favorite: false, note: '', numbers: { inyuan: '3441', jinsang: '' } },
   { id: 'zh-54', title: '我記得你眼裡的依戀', singer: '萬芳', category: '國語', favorite: false, note: '', numbers: { inyuan: '83708', jinsang: '' } },

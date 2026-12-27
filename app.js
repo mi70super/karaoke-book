@@ -668,7 +668,7 @@
     el.manageModal.classList.add('hidden');
     const song = songId ? state.songs.find((s) => s.id === songId) : null;
 
-    const validCats = ['台語', '國語', '民歌', '日語', '英語', '外語'];
+    const validCats = ['台語', '國語', '日語', '英語'];
 
     if (song) {
       el.songFormTitle.textContent = '✏️ 修改歌曲與歌號';
@@ -886,9 +886,9 @@
     return songs;
   }
 
-  // 好讀版 LINE 歌單格式（保證每首歌一定有 | 且所有分類都能無損來回同步）
+  // 好讀版文字歌單格式（保證每首歌一定有 | 且所有分類都能無損來回同步）
   function formatSongsForLine(songs) {
-    const knownOrder = ['台語', '國語', '民歌', '日語', '英語', '外語'];
+    const knownOrder = ['台語', '國語', '日語', '英語'];
     const extraCats = Array.from(
       new Set(songs.map((s) => s.category || '其他').filter((c) => !knownOrder.includes(c)))
     );
@@ -917,7 +917,7 @@
   }
 
   function parseLineText(text) {
-    const knownCats = ['台語', '國語', '民歌', '日語', '英語', '外語'];
+    const knownCats = ['台語', '國語', '日語', '英語'];
     const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
     let currentCategory = '台語';
     const songs = [];
