@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-font="large">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="專為長輩設計的離線卡拉OK點歌本，大字體、支援音圓與金嗓伴唱機快速查歌號。">
+  <meta name="theme-color" content="#B91C1C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="我的點歌本">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <title>我的點歌本｜離線卡拉OK歌號查詢</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LINE 內建瀏覽器提示橫幅（僅在 LINE 裡開啟時顯示） -->
+    <div id="lineBrowserBanner" class="line-banner hidden" role="note">
+      <strong>💡 提醒：</strong>若要加到手機桌面離線使用，請點右上或右下角選單「<strong>以預設瀏覽器開啟</strong>」（Safari／Chrome）。
+    </div>
+
+    <!-- 頂部標題與伴唱機切換（隨捲動自然收合，留更多畫面看歌單） -->
+    <header class="top-banner">
+      <div class="header-row">
+        <div class="brand-title-wrap">
+          <h1 class="app-title">🎤 我的點歌本</h1>
+          <span id="offlineBadge" class="offline-badge" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="offlineBadgeText">可離線使用</span>
+          </span>
+        </div>
+        <div class="header-actions">
+          <button id="quickAddBtn" type="button" class="header-btn header-btn-primary" aria-label="新增歌曲">
+            ＋ 新增
+          </button>
+          <button id="fontToggleBtn" type="button" class="header-btn" aria-label="切換字體大小">
+            字：<strong id="fontToggleLabel">大</strong>
+          </button>
+          <button id="openManageBtn" type="button" class="header-btn header-btn-secondary" aria-label="管理歌單與備份">
+            ⚙️ 管理
+          </button>
+        </div>
+      </div>
+
+      <!-- 伴唱機切換列（音圓為主、金嗓選配） -->
+      <section class="brand-section" aria-label="選擇伴唱機品牌">
+        <div id="brandTabs" class="brand-tabs" role="tablist"></div>
+      </section>
+    </header>
+
+    <!-- 精簡固定區：只固定搜尋列與 4 顆分類鈕，省下大量螢幕空間 -->
+    <div class="sticky-controls">
+      <section class="search-section" aria-label="搜尋歌曲">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            class="search-input"
+            placeholder="輸入歌名、歌手或歌號..."
+            autocomplete="off"
+            enterkeyhint="search"
+            aria-label="輸入歌名、歌手或歌號"
+            aria-autocomplete="list"
+            aria-controls="autocompleteList"
+          >
+          <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="清除搜尋文字">
+            ✕ 清除
+          </button>
+        </div>
+        <div id="autocompleteList" class="autocomplete-list hidden" role="listbox" aria-label="搜尋建議"></div>
+      </section>
+
+      <!-- 4 顆等寬分類大按鈕（不裁切、不換行） -->
+      <nav id="categoryTabs" class="category-tabs" aria-label="歌曲分類篩選"></nav>
+    </div>
+
+    <!-- 主歌單列表 -->
+    <main class="song-list-wrap">
+      <div class="list-meta-bar">
+        <span id="resultCount" class="result-count">共 0 首歌</span>
+        <span id="listHint" class="tap-hint">點歌名可放大看歌號</span>
+      </div>
+      <div id="songList" class="song-list" role="list"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <p id="emptyTitle" class="empty-title">找不到符合的歌曲</p>
+        <p id="emptyDesc" class="empty-desc">可按「清除」重找，或按上方「＋ 新增」加入這首歌。</p>
+        <button id="resetFilterBtn" type="button" class="primary-big-btn">顯示全部歌曲</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 超大字全螢幕歌號顯示視窗 -->
+  <div id="numberModal" class="fullscreen-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalSongTitle">
+    <div class="fullscreen-card">
+      <div class="modal-top-bar">
+        <span id="modalCategoryTag" class="modal-cat-tag">台語</span>
+        <button id="modalEditBtn" type="button" class="modal-small-btn">✏️ 修改歌號</button>
+      </div>
+
+      <div class="modal-song-header">
+        <h2 id="modalSongTitle" class="modal-song-title">夢前塵</h2>
+        <p id="modalSongSinger" class="modal-song-singer">江蕙</p>
+        <p id="modalSongNote" class="modal-song-note"></p>
+      </div>
+
+      <!-- 伴唱機快速切換 -->
+      <div id="modalBrandSwitcher" class="modal-brand-switcher" role="tablist" aria-label="切換伴唱機查看歌號"></div>
+
+      <!-- 超大字歌號區 -->
+      <div id="giantNumberBox" class="giant-number-box">
+        <div id="giantBrandLabel" class="giant-brand-label">音圓 伴唱機歌號</div>
+        <div id="giantNumberValue" class="giant-number-value">8763</div>
+        <button id="quickFillNumberBtn" type="button" class="quick-fill-btn hidden">＋ 立即補填歌號</button>
+        <div id="wakeLockHint" class="wake-lock-hint hidden">💡 螢幕已保持亮起，方便對照遙控器</div>
+      </div>
+
+      <div class="modal-bottom-actions">
+        <button id="modalFavBtn" type="button" class="fav-big-btn">
+          ★ 加入我的最愛
+        </button>
+        <button id="closeNumberModalBtn" type="button" class="close-big-btn">
+          ✕ 關閉返回
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 家人管理歌單與備份視窗 -->
+  <div id="manageModal" class="sheet-modal hidden" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
+    <div class="sheet-card">
+      <div class="sheet-header">
+        <h2 id="manageModalTitle" class="sheet-title">⚙️ 管理歌單與備份</h2>
+        <button id="closeManageModalBtn" type="button" class="sheet-close-btn" aria-label="關閉管理視窗">✕ 關閉</button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="notice-box">
+          <strong>使用說明：</strong>所有新增或修改的歌號都會自動存在這支手機裡（完全離線）。需要跟家人交換歌單時，可用下方的 LINE 文字備份或匯出檔案。
+        </div>
+
+        <div class="manage-action-grid">
+          <button id="openAddSongBtn" type="button" class="action-tile action-tile-primary">
+            <span class="tile-icon">＋</span>
+            <span class="tile-label">新增歌曲</span>
+          </button>
+          <button id="exportJsonBtn" type="button" class="action-tile">
+            <span class="tile-icon">📤</span>
+            <span class="tile-label">匯出備份檔</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="action-tile">
+            <span class="tile-icon">📊</span>
+            <span class="tile-label">匯出 Excel</span>
+          </button>
+          <label class="action-tile" for="importFileInput">
+            <span class="tile-icon">📥</span>
+            <span class="tile-label">匯入歌單檔</span>
+            <input id="importFileInput" type="file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" class="sr-only">
+          </label>
+        </div>
+
+        <div class="backup-text-section">
+          <h3 class="sub-heading">用 LINE 傳給家人（好讀文字版）</h3>
+          <p class="sub-desc">按「複製 LINE 歌單」傳到聊天室，家人複製後點「貼上 LINE 歌單」並選「合併加入」或「全部覆蓋」即可同步。</p>
+          <div class="inline-btn-row">
+            <button id="copyBackupTextBtn" type="button" class="secondary-btn">📋 複製 LINE 歌單</button>
+            <button id="togglePasteBoxBtn" type="button" class="secondary-btn">📥 貼上 LINE 歌單</button>
+          </div>
+
+          <div id="copyFallbackWrap" class="paste-wrap hidden">
+            <label class="field-label" for="copyFallbackArea">請長按下方文字「全選並複製」：</label>
+            <textarea id="copyFallbackArea" class="paste-textarea" rows="4" readonly></textarea>
+          </div>
+
+          <div id="pasteImportWrap" class="paste-wrap hidden">
+            <label class="field-label" for="pasteImportArea">貼上 LINE 歌單文字（每行一首，例如：夢前塵 | 8763 | 江蕙）：</label>
+            <textarea id="pasteImportArea" class="paste-textarea" rows="5" placeholder="請在此貼上家人傳來的歌單文字..."></textarea>
+            <div class="inline-btn-row">
+              <button id="mergePasteImportBtn" type="button" class="primary-big-btn compact-big-btn">＋ 合併加入</button>
+              <button id="replacePasteImportBtn" type="button" class="secondary-btn">🔄 全部覆蓋</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-zone">
+          <button id="resetDefaultBtn" type="button" class="danger-btn">還原成內建 95 首歌單</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增 / 編輯歌曲視窗 -->
+  <div id="songFormModal" class="sheet-modal hidden" role="dialog" aria-modal="true" aria-labelledby="songFormTitle">
+    <div class="sheet-card">
+      <div class="sheet-header">
+        <h2 id="songFormTitle" class="sheet-title">＋ 新增歌曲</h2>
+        <button id="closeSongFormBtn" type="button" class="sheet-close-btn" aria-label="關閉表單">✕ 取消</button>
+      </div>
+
+      <form id="songForm" class="sheet-body form-stack">
+        <input id="editSongId" type="hidden">
+
+        <div class="field-group">
+          <label class="field-label" for="inputTitle">歌名（必填）</label>
+          <input id="inputTitle" type="text" class="field-input" required placeholder="例如：家後">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inputSinger">歌手（選填）</label>
+          <input id="inputSinger" type="text" class="field-input" placeholder="例如：江蕙">
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="inputCategory">語言／分類</label>
+            <select id="inputCategory" class="field-input">
+              <option value="台語">台語</option>
+              <option value="國語">國語</option>
+            </select>
+          </div>
+          <div class="field-group checkbox-group">
+            <label class="checkbox-label">
+              <input id="inputFavorite" type="checkbox" class="big-checkbox">
+              <span>★ 加入我的最愛</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">伴唱機歌號</div>
+          <div class="brand-inputs-grid">
+            <div class="brand-input-item">
+              <label for="num_inyuan" class="brand-input-label">音圓（主要）</label>
+              <input id="num_inyuan" type="text" inputmode="numeric" class="field-input num-input" placeholder="輸入音圓歌號">
+            </div>
+            <div class="brand-input-item">
+              <label for="num_jinsang" class="brand-input-label">金嗓（選填）</label>
+              <input id="num_jinsang" type="text" inputmode="numeric" class="field-input num-input" placeholder="選填金嗓歌號">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inputNote">備註（選填）</label>
+          <input id="inputNote" type="text" class="field-input" placeholder="例如：合唱、降Key">
+        </div>
+
+        <div class="form-footer-actions">
+          <button id="saveSongBtn" type="submit" class="primary-big-btn">💾 儲存歌曲</button>
+          <div id="deleteSongWrap" class="delete-divider hidden">
+            <button id="deleteSongBtn" type="button" class="danger-btn">🗑️ 刪除此歌曲</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 大字確認視窗（取代手機極小的原生 confirm） -->
+  <div id="confirmModal" class="fullscreen-modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-card">
+      <h3 id="confirmTitle" class="confirm-title">請確認</h3>
+      <p id="confirmMessage" class="confirm-message"></p>
+      <div class="confirm-actions">
+        <button id="confirmOkBtn" type="button" class="primary-big-btn">確定</button>
+        <button id="confirmCancelBtn" type="button" class="close-big-btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示訊息 Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./songs-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

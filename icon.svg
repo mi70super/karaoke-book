@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#B91C1C"/>
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="#991B1B" opacity="0.4"/>
+  <!-- Microphone head -->
+  <rect x="196" y="96" width="120" height="176" rx="60" fill="#FAF7F2"/>
+  <!-- Mic grille lines -->
+  <line x1="216" y1="144" x2="296" y2="144" stroke="#B91C1C" stroke-width="10" stroke-linecap="round"/>
+  <line x1="212" y1="176" x2="300" y2="176" stroke="#B91C1C" stroke-width="10" stroke-linecap="round"/>
+  <line x1="216" y1="208" x2="296" y2="208" stroke="#B91C1C" stroke-width="10" stroke-linecap="round"/>
+  <!-- Mic cradle -->
+  <path d="M148 232v16c0 59.6 48.4 108 108 108s108-48.4 108-108v-16" fill="none" stroke="#FAF7F2" stroke-width="24" stroke-linecap="round"/>
+  <!-- Mic stand -->
+  <line x1="256" y1="356" x2="256" y2="416" stroke="#FAF7F2" stroke-width="24" stroke-linecap="round"/>
+  <line x1="184" y1="416" x2="328" y2="416" stroke="#FAF7F2" stroke-width="24" stroke-linecap="round"/>
+</svg>
