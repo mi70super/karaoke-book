@@ -700,11 +700,25 @@ body.searching-mode .search-section {
   line-height: 1.2;
 }
 
-.modal-song-singer {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--text-muted);
+.modal-singer-btn {
+  margin: 4px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.modal-singer-btn:active {
+  transform: scale(0.97);
 }
 
 .modal-song-note {

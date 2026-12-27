@@ -166,6 +166,19 @@
           cur.numbers.jinsang = def.numbers.jinsang;
           changed = true;
         }
+        if (!cur.singer && def.singer) {
+          cur.singer = def.singer;
+          changed = true;
+        }
+        if (!cur.note && def.note) {
+          cur.note = def.note;
+          changed = true;
+        }
+        if (cur.id === 'zh-20' && cur.title === '往後的祝福') {
+          cur.title = def.title;
+          cur.note = '';
+          changed = true;
+        }
       } else if (!byKey.has(`${def.title}__${def.category}`)) {
         existingSongs.push(def);
         changed = true;
@@ -560,7 +573,7 @@
     const brand = getCurrentBrand();
     el.modalCategoryTag.textContent = song.category || '其他';
     el.modalSongTitle.textContent = song.title;
-    el.modalSongSinger.textContent = song.singer || '';
+    el.modalSongSinger.textContent = song.singer ? `🎤 ${song.singer} · 看同歌手` : '';
     el.modalSongSinger.classList.toggle('hidden', !song.singer);
     el.modalSongNote.textContent = song.note || '';
     el.modalSongNote.classList.toggle('hidden', !song.note);
@@ -1194,6 +1207,19 @@
     });
     el.quickFillNumberBtn.addEventListener('click', () => {
       if (state.activeSongId) openSongForm(state.activeSongId, state.brandId);
+    });
+    el.modalSongSinger.addEventListener('click', () => {
+      const song = state.songs.find((s) => s.id === state.activeSongId);
+      if (!song || !song.singer) return;
+      const primarySinger = song.singer.split(/[・、,/／]/)[0].trim();
+      closeNumberModal();
+      state.query = primarySinger;
+      el.searchInput.value = primarySinger;
+      el.clearSearchBtn.classList.remove('hidden');
+      exitSearchMode();
+      renderSongList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`已顯示「${primarySinger}」的歌曲`);
     });
 
     // 管理視窗事件
