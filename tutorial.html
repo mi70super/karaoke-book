@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🎬 我的點歌本｜長輩手機使用教學影片</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 14px 36px;
+      background: #FAF7F2;
+      color: #1C1917;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      text-align: center;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #B91C1C;
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: #57534E;
+      font-weight: 600;
+    }
+    video {
+      width: 100%;
+      max-height: 72dvh;
+      border-radius: 20px;
+      background: #1C1917;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #B91C1C;
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #1C1917;
+      border: 2px solid #DFD5C5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎬 我的點歌本｜使用教學</h1>
+    <p>台灣國語旁白・大字字幕（1 分 42 秒）</p>
+    <video controls playsinline preload="metadata" src="./tutorial.mp4"></video>
+    <div class="actions">
+      <a class="btn btn-primary" href="./index.html">🎤 打開我的點歌本</a>
+      <a class="btn btn-secondary" href="./tutorial.mp4" download="我的點歌本_長輩教學影片.mp4">📥 下載影片（可轉傳 LINE）</a>
+    </div>
+  </div>
+</body>
+</html>
