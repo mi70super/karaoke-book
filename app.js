@@ -1174,7 +1174,7 @@
       try {
         await navigator.clipboard.writeText(text);
         el.copyFallbackWrap.classList.add('hidden');
-        showToast('已複製好讀版歌單，可直接貼到 LINE！');
+        showToast('已複製歌單文字，可貼到訊息或記事本！');
       } catch (e) {
         el.pasteImportWrap.classList.add('hidden');
         el.copyFallbackWrap.classList.remove('hidden');

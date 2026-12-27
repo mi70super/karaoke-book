@@ -139,7 +139,7 @@
 
       <div class="sheet-body">
         <div class="notice-box">
-          <strong>使用說明：</strong>所有新增或修改的歌號都會自動存在這支手機裡（完全離線）。需要跟家人交換歌單時，可用下方的 LINE 文字備份或匯出檔案。
+          <strong>使用說明：</strong>所有新增或修改的歌號都會自動存在這支手機裡（完全離線）。需要跟親友交換或備份歌單時，可用下方的文字複製／貼上或匯出檔案。
         </div>
 
         <div class="manage-action-grid">
@@ -163,11 +163,11 @@
         </div>
 
         <div class="backup-text-section">
-          <h3 class="sub-heading">用 LINE 傳給家人（好讀文字版）</h3>
-          <p class="sub-desc">按「複製 LINE 歌單」傳到聊天室，家人複製後點「貼上 LINE 歌單」並選「合併加入」或「全部覆蓋」即可同步。</p>
+          <h3 class="sub-heading">分享與同步歌單（文字版）</h3>
+          <p class="sub-desc">按「複製文字」可傳給親友或存進記事本；收到歌單後，點「貼上文字」選「合併加入」或「全部覆蓋」即可同步。</p>
           <div class="inline-btn-row">
-            <button id="copyBackupTextBtn" type="button" class="secondary-btn">📋 複製 LINE 歌單</button>
-            <button id="togglePasteBoxBtn" type="button" class="secondary-btn">📥 貼上 LINE 歌單</button>
+            <button id="copyBackupTextBtn" type="button" class="secondary-btn">📋 複製文字</button>
+            <button id="togglePasteBoxBtn" type="button" class="secondary-btn">📥 貼上文字</button>
           </div>
 
           <div id="copyFallbackWrap" class="paste-wrap hidden">
@@ -176,8 +176,8 @@
           </div>
 
           <div id="pasteImportWrap" class="paste-wrap hidden">
-            <label class="field-label" for="pasteImportArea">貼上 LINE 歌單文字（每行一首，例如：夢前塵 | 8763 | 江蕙）：</label>
-            <textarea id="pasteImportArea" class="paste-textarea" rows="5" placeholder="請在此貼上家人傳來的歌單文字..."></textarea>
+            <label class="field-label" for="pasteImportArea">貼上歌單文字（每行一首，例如：夢前塵 | 8763 | 江蕙）：</label>
+            <textarea id="pasteImportArea" class="paste-textarea" rows="5" placeholder="請在此貼上歌單文字..."></textarea>
             <div class="inline-btn-row">
               <button id="mergePasteImportBtn" type="button" class="primary-big-btn compact-big-btn">＋ 合併加入</button>
               <button id="replacePasteImportBtn" type="button" class="secondary-btn">🔄 全部覆蓋</button>
